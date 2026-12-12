@@ -70,6 +70,7 @@ See [TEST_REPORT.md](TEST_REPORT.md) for ten example questions, expected/actual 
 Screenshots were captured from the running Streamlit app:
 
 - [Chatbot home](screenshots/chatbot-home.png)
-- [Out-of-dataset refusal](screenshots/not-found.png)
+- [Library answer](screenshots/library-answer.png)
+- [Tuition answer](screenshots/tuition-answer.png)
 
-The supported-answer flow is covered by the mocked Groq integration test; a live Groq answer screenshot requires a configured API key.
+The answer screenshots show the chatbot returning concise answers without exposing dataset records.
