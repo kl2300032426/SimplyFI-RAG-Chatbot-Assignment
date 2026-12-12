@@ -28,7 +28,7 @@ Add your key to `.env` as `GROQ_API_KEY=...`. The key stays server-side and is n
 streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open the local URL printed by Streamlit. The app binds to loopback so it is available only on this computer; do not expose it directly to a network. A shared deployment needs authentication and network restrictions, with the Groq key configured in the hosting platform's secret store. The first launch downloads `sentence-transformers/all-MiniLM-L6-v2` and creates the in-memory FAISS index. You can upload another `.csv` or `.json` file in the sidebar; JSON may be either a list of record objects or an object containing a `records`/`data` list. Rows that are empty or exact duplicates are removed. Retrieved records are used internally to ground answers and are not displayed in chat.
+Open the local URL printed by Streamlit. The app binds to loopback so it is available only on this computer; do not expose it directly to a network. Uploaded CSV/JSON files are limited to 25 MB to constrain resource use. A shared deployment needs authentication and network restrictions, with the Groq key configured in the hosting platform's secret store. The first launch downloads `sentence-transformers/all-MiniLM-L6-v2` and creates the in-memory FAISS index. You can upload another `.csv` or `.json` file in the sidebar; JSON may be either a list of record objects or an object containing a `records`/`data` list. Rows that are empty or exact duplicates are removed. Retrieved records are used internally to ground answers and are not displayed in chat.
 
 Optional `.env` settings:
 
