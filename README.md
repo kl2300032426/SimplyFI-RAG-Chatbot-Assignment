@@ -22,13 +22,13 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Add your key to `.env` as `GROQ_API_KEY=...` (or paste it into the app's password field), then start Streamlit:
+Add your key to `.env` as `GROQ_API_KEY=...`. The key stays server-side and is never displayed in the browser. Do not paste it into chat or commit `.env`. Then start Streamlit:
 
 ```powershell
-streamlit run app.py
+streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open the local URL printed by Streamlit. The first launch downloads `sentence-transformers/all-MiniLM-L6-v2` and creates the in-memory FAISS index. You can upload another `.csv` or `.json` file in the sidebar; JSON may be either a list of record objects or an object containing a `records`/`data` list. Rows that are empty or exact duplicates are removed. Retrieved records are used internally to ground answers and are not displayed in chat.
+Open the local URL printed by Streamlit. The app binds to loopback so it is available only on this computer; do not expose it directly to a network. A shared deployment needs authentication and network restrictions, with the Groq key configured in the hosting platform's secret store. The first launch downloads `sentence-transformers/all-MiniLM-L6-v2` and creates the in-memory FAISS index. You can upload another `.csv` or `.json` file in the sidebar; JSON may be either a list of record objects or an object containing a `records`/`data` list. Rows that are empty or exact duplicates are removed. Retrieved records are used internally to ground answers and are not displayed in chat.
 
 Optional `.env` settings:
 

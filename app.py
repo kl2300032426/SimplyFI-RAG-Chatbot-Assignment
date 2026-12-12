@@ -54,13 +54,12 @@ with st.sidebar:
     )
     embedding_model = st.text_input("Sentence Transformers model", value=DEFAULT_EMBEDDING_MODEL)
     chat_model = st.text_input("Groq chat model", value=os.getenv("GROQ_MODEL", DEFAULT_CHAT_MODEL))
-    api_key = st.text_input(
-        "Groq API key (or set GROQ_API_KEY in .env)",
-        value=os.getenv("GROQ_API_KEY", ""),
-        type="password",
-    )
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
     st.divider()
-    st.caption("The API key is used only for Groq requests and is not saved by this app.")
+    if api_key:
+        st.caption("Groq API key is configured on the server.")
+    else:
+        st.warning("Set GROQ_API_KEY in .env to enable generated answers.")
 
 cache_key = hashlib.sha256(dataset_bytes).hexdigest()
 try:
